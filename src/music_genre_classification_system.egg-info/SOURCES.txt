@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/genre_classifier/__init__.py
+src/genre_classifier/cli.py
+src/genre_classifier/data.py
+src/genre_classifier/features.py
+src/genre_classifier/model.py
+src/music_genre_classification_system.egg-info/PKG-INFO
+src/music_genre_classification_system.egg-info/SOURCES.txt
+src/music_genre_classification_system.egg-info/dependency_links.txt
+src/music_genre_classification_system.egg-info/entry_points.txt
+src/music_genre_classification_system.egg-info/requires.txt
+src/music_genre_classification_system.egg-info/top_level.txt

@@ -1,0 +1,65 @@
+Metadata-Version: 2.4
+Name: music-genre-classification-system
+Version: 0.1.0
+Summary: A baseline audio machine-learning project for music genre classification
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: joblib>=1.3
+Requires-Dist: librosa>=0.10.2
+Requires-Dist: numpy>=1.24
+Requires-Dist: scikit-learn>=1.3
+
+# Music Genre Classification System
+
+A Python baseline that learns to classify audio clips into music genres. It uses the GTZAN-style folder layout, extracts compact audio features with librosa, and trains a scikit-learn classifier.
+
+## Features
+
+- Reads labeled audio from one folder per genre.
+- Extracts MFCC statistics, spectral centroid, spectral bandwidth, rolloff, zero-crossing rate, and chroma statistics.
+- Trains a scaled RBF SVM and reports a stratified held-out evaluation.
+- Saves the fitted model and predicts a genre for a new audio file.
+
+## Quick start
+
+Use Python 3.10 or later. From this directory:
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -e .
+```
+
+Place audio files under `data/genres/<genre-name>/`, for example:
+
+```
+data/genres/
+  blues/clip_001.wav
+  classical/clip_001.wav
+  jazz/clip_001.wav
+```
+
+Then run:
+
+```bash
+music-genre train --data data/genres --model models/genre_model.joblib
+music-genre predict --model models/genre_model.joblib --audio path/to/song.wav
+```
+
+Training needs at least two genre folders and enough examples per genre for the configured stratified split. The dataset is not included. Keep the source dataset's license and attribution requirements in mind.
+
+## Dataset notes
+
+The project expects one audio file per example and the genre as its parent folder. GTZAN is a common research benchmark, but it has known duplication and labeling limitations; results on it should be treated as a baseline, not a measure of real-world generalization. For a stronger evaluation, use artist-separated splits and a dataset with documented provenance.
+
+## Project structure
+
+- `src/genre_classifier/features.py`: audio feature extraction
+- `src/genre_classifier/data.py`: labeled folder loading and feature matrix creation
+- `src/genre_classifier/model.py`: model training and persistence
+- `src/genre_classifier/cli.py`: command line interface
+
+## Next steps
+
+Try artist-separated validation, compare a Random Forest and linear SVM, tune clip duration and feature parameters, and add a confusion matrix or a web interface once you have a dataset.
